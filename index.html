@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Infinity Fintech Dashboard - Live Prototype</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00eaff",
+                        "background-light": "#f4f5f5",
+                        "background-dark": "#070c1c",
+                        "glass": "rgba(30, 35, 55, 0.4)",
+                        "neon-red": "#ff3b30",
+                        "neon-green": "#0bda54"
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Glassmorphism Effect */
+        .glass-morphism {
+            background: rgba(30, 35, 55, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Ticker Animation */
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .ticker-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: ticker 30s linear infinite;
+        }
+        @keyframes ticker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+        
+        /* Effects */
+        .neon-glow {
+            text-shadow: 0 0 10px rgba(0, 234, 255, 0.5);
+        }
+        .mesh-bg {
+            background: radial-gradient(at 0% 0%, #0c1e3a 0px, transparent 50%),
+                        radial-gradient(at 100% 100%, #070c1c 0px, transparent 50%),
+                        radial-gradient(at 50% 50%, #000000 0px, transparent 100%);
+        }
+        .box-shadow-neon {
+            box-shadow: 0 0 30px rgba(0, 234, 255, 0.2);
+        }
+        
+        /* Utilities */
+        body { min-height: max(884px, 100dvh); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-white selection:bg-primary/30">
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden mesh-bg">
+        
+        <div class="sticky top-0 z-50 w-full bg-black/60 border-b border-primary/20 py-2 backdrop-blur-md">
+            <div class="ticker-wrap">
+                <div class="ticker-content text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+                    <span class="mx-4">BTC $64,231.50 <span class="text-neon-green">+2.4%</span></span>
+                    <span class="mx-4">ETH $3,450.12 <span class="text-neon-red">-1.2%</span></span>
+                    <span class="mx-4">SOL $145.20 <span class="text-neon-green">+4.5%</span></span>
+                    <span class="mx-4">TSLA $175.30 <span class="text-neon-green">+0.8%</span></span>
+                    <span class="mx-4">NVDA $890.15 <span class="text-neon-green">+3.2%</span></span>
+                    <span class="mx-4">AAPL $182.40 <span class="text-neon-red">-0.4%</span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center p-6 justify-between">
+            <div class="flex items-center gap-3">
+                <div class="size-10 rounded-full border border-primary/30 p-0.5">
+                    <div class="h-full w-full bg-center bg-no-repeat bg-cover rounded-full" 
+                         style='background-image: url("https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80");'>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-[10px] text-primary/60 uppercase tracking-widest font-bold">Good evening,</p>
+                    <h2 class="text-white text-lg font-bold leading-tight">Alex Rivera</h2>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <button class="flex size-10 items-center justify-center rounded-xl glass-morphism text-white hover:bg-white/10 transition-colors">
+                    <span class="material-symbols-outlined text-[20px]">search</span>
+                </button>
+                <button class="flex size-10 items-center justify-center rounded-xl glass-morphism text-white relative hover:bg-white/10 transition-colors">
+                    <span class="material-symbols-outlined text-[20px]">notifications</span>
+                    <span class="absolute top-2 right-2 size-2 bg-primary rounded-full shadow-[0_0_8px_#00eaff]"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="px-6 py-4">
+            <div class="glass-morphism rounded-3xl p-8 relative overflow-hidden group">
+                <div class="absolute -top-24 -right-24 size-48 bg-primary/10 rounded-full blur-[60px] group-hover:bg-primary/20 transition-colors duration-500"></div>
+                <div class="relative z-10">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-primary/70 text-sm font-medium tracking-wide uppercase">Total Portfolio</p>
+                            <h1 class="text-4xl font-bold mt-1 tracking-tight">$124,500.00</h1>
+                        </div>
+                        <div class="bg-primary/20 text-primary text-xs font-bold px-3 py-1 rounded-full border border-primary/30">
+                            +12.5%
+                        </div>
+                    </div>
+                    <div class="mt-10 flex gap-4">
+                        <button class="flex-1 bg-primary text-background-dark py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-[0_0_20px_rgba(0,234,255,0.3)] hover:shadow-[0_0_30px_rgba(0,234,255,0.5)]">
+                            <span class="material-symbols-outlined">send</span>
+                            Send
+                        </button>
+                        <button class="flex-1 glass-morphism py-3 rounded-xl font-bold flex items-center justify-center gap-2 border border-white/20 transition-transform active:scale-95 hover:bg-white/5">
+                            <span class="material-symbols-outlined">swap_horiz</span>
+                            Swap
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-between px-6 pt-6 pb-4">
+            <h3 class="text-white text-lg font-bold tracking-tight">Recent Assets</h3>
+            <button class="text-primary text-sm font-bold uppercase tracking-wider hover:text-white transition-colors">See All</button>
+        </div>
+        
+        <div class="flex gap-4 px-6 overflow-x-auto pb-8 no-scrollbar">
+            <div class="min-w-[200px] glass-morphism rounded-2xl p-4 flex flex-col gap-4 hover:border-primary/50 transition-colors cursor-pointer">
+                <div class="flex justify-between items-start">
+                    <div class="size-10 bg-white/5 rounded-xl flex items-center justify-center border border-white/10">
+                        <span class="material-symbols-outlined text-primary">currency_bitcoin</span>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] text-white/40 font-bold uppercase tracking-tighter">BTC</p>
+                        <p class="text-neon-green text-xs font-bold">+2.4%</p>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-sm text-white/60">Bitcoin</p>
+                    <p class="text-lg font-bold">$64,231.50</p>
+                </div>
+                <div class="h-10 w-full opacity-60">
+                    <svg class="w-full h-full" viewbox="0 0 100 30">
+                        <path d="M0 25 Q15 25 25 10 T50 15 T75 5 T100 20" fill="none" stroke="#0bda54" stroke-width="2"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="min-w-[200px] glass-morphism rounded-2xl p-4 flex flex-col gap-4 border border-primary/20 cursor-pointer">
+                <div class="flex justify-between items-start">
+                    <div class="size-10 bg-white/5 rounded-xl flex items-center justify-center border border-white/10">
+                        <span class="material-symbols-outlined text-primary">eco</span>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] text-white/40 font-bold uppercase tracking-tighter">ETH</p>
+                        <p class="text-neon-red text-xs font-bold">-1.2%</p>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-sm text-white/60">Ethereum</p>
+                    <p class="text-lg font-bold">$3,450.12</p>
+                </div>
+                <div class="h-10 w-full opacity-60">
+                    <svg class="w-full h-full" viewbox="0 0 100 30">
+                        <path d="M0 5 Q15 5 25 20 T50 10 T75 25 T100 15" fill="none" stroke="#ff3b30" stroke-width="2"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="min-w-[200px] glass-morphism rounded-2xl p-4 flex flex-col gap-4 hover:border-primary/50 transition-colors cursor-pointer">
+                <div class="flex justify-between items-start">
+                    <div class="size-10 bg-white/5 rounded-xl flex items-center justify-center border border-white/10">
+                        <span class="material-symbols-outlined text-primary">token</span>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] text-white/40 font-bold uppercase tracking-tighter">SOL</p>
+                        <p class="text-neon-green text-xs font-bold">+4.5%</p>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-sm text-white/60">Solana</p>
+                    <p class="text-lg font-bold">$145.20</p>
+                </div>
+                <div class="h-10 w-full opacity-60">
+                    <svg class="w-full h-full" viewbox="0 0 100 30">
+                        <path d="M0 25 Q15 15 25 20 T50 5 T75 10 T100 2" fill="none" stroke="#0bda54" stroke-width="2"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="px-6 pb-32">
+            <div class="glass-morphism rounded-2xl p-6">
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <h4 class="text-white/60 text-xs font-bold uppercase tracking-widest">Market Trend</h4>
+                        <p class="text-xl font-bold">Global Index</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="text-[10px] font-bold px-2 py-1 rounded bg-primary text-background-dark">1D</button>
+                        <button class="text-[10px] font-bold px-2 py-1 rounded bg-white/5 text-white/40 hover:bg-white/10">1W</button>
+                        <button class="text-[10px] font-bold px-2 py-1 rounded bg-white/5 text-white/40 hover:bg-white/10">1M</button>
+                    </div>
+                </div>
+                <div class="relative h-40 w-full">
+                    <svg class="w-full h-full" fill="none" preserveaspectratio="none" viewbox="0 0 478 150">
+                        <path d="M0 109C36 109 36 21 72 21C108 21 108 93 145 93C181 93 181 33 217 33C254 33 254 101 290 101C326 101 326 61 363 61C399 61 399 129 435 129C472 129 472 25 472 25V149H0V109Z" fill="url(#neon-gradient)"></path>
+                        <path d="M0 109C36 109 36 21 72 21C108 21 108 93 145 93C181 93 181 33 217 33C254 33 254 101 290 101C326 101 326 61 363 61C399 61 399 129 435 129C472 129 472 25" stroke="#00eaff" stroke-linecap="round" stroke-width="3"></path>
+                        <defs>
+                            <lineargradient id="neon-gradient" x1="0%" x2="0%" y1="0%" y2="100%">
+                                <stop offset="0%" stop-color="#00eaff" stop-opacity="0.2"></stop>
+                                <stop offset="100%" stop-color="#00eaff" stop-opacity="0"></stop>
+                            </lineargradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] z-[100]">
+            <div class="glass-morphism rounded-full px-6 py-4 flex items-center justify-between border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                <button class="text-primary relative flex flex-col items-center">
+                    <span class="material-symbols-outlined text-[28px] neon-glow">grid_view</span>
+                    <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 size-1 bg-primary rounded-full"></span>
+                </button>
+                <button class="text-white/40 flex flex-col items-center hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-[28px]">monitoring</span>
+                </button>
+                <div class="size-12 bg-primary rounded-full -mt-12 flex items-center justify-center shadow-[0_0_20px_rgba(0,234,255,0.4)] border-4 border-background-dark cursor-pointer hover:scale-105 transition-transform active:scale-95">
+                    <span class="material-symbols-outlined text-background-dark font-bold text-[32px]">add</span>
+                </div>
+                <button class="text-white/40 flex flex-col items-center hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-[28px]">account_balance_wallet</span>
+                </button>
+                <button class="text-white/40 flex flex-col items-center hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-[28px]">person</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="h-24"></div>
+    </div>
+
+    <script>
+        // 1. ฟังก์ชันสร้าง Effect กดปุ่ม (Ripple Effect & Scale)
+        const addClickEffect = (element) => {
+            element.style.transform = "scale(0.95)";
+            setTimeout(() => element.style.transform = "scale(1)", 150);
+        };
+
+        // 2. ฟังก์ชันสร้าง Modal จำลอง (Glassmorphism Style)
+        function showFakeModal(title, actionText) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm opacity-0 transition-opacity duration-300';
+            modal.innerHTML = `
+                <div class="glass-morphism p-6 rounded-2xl w-[80%] max-w-sm transform scale-90 transition-transform duration-300 border border-primary/50 box-shadow-neon">
+                    <h3 class="text-xl font-bold text-white mb-2 font-display">${title}</h3>
+                    <p class="text-white/60 text-sm mb-6 font-display">Enter details to proceed with the transaction.</p>
+                    <input type="text" placeholder="Amount (USD)" class="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-white mb-4 focus:outline-none focus:border-primary font-display">
+                    <div class="flex gap-3">
+                        <button onclick="this.closest('.fixed').remove()" class="flex-1 py-3 rounded-lg border border-white/20 text-white text-sm font-bold font-display hover:bg-white/5">Cancel</button>
+                        <button onclick="showToast('Transaction Successful!'); this.closest('.fixed').remove()" class="flex-1 py-3 rounded-lg bg-primary text-black text-sm font-bold shadow-[0_0_15px_rgba(0,234,255,0.4)] font-display hover:bg-primary/90">${actionText}</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            
+            // Trigger Animation
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('scale-90');
+            });
+        }
+
+        // 3. ฟังก์ชันสร้าง Notification (Toast)
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-4 left-1/2 -translate-x-1/2 z-[210] bg-primary/10 backdrop-blur-md border border-primary text-primary px-6 py-3 rounded-full font-bold text-sm shadow-[0_0_20px_rgba(0,234,255,0.3)] transform -translate-y-20 transition-transform duration-500 flex items-center gap-2 font-display';
+            toast.innerHTML = `<span class="material-symbols-outlined">check_circle</span> ${message}`;
+            document.body.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.remove('-translate-y-20'));
+            setTimeout(() => {
+                toast.classList.add('-translate-y-20');
+                setTimeout(() => toast.remove(), 500);
+            }, 3000);
+        }
+
+        // 4. ผูกฟังก์ชันเข้ากับปุ่มต่างๆ โดยอัตโนมัติ
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('button, .cursor-pointer'); // จับปุ่มและ element ที่กดได้
+            
+            buttons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    // ไม่ Trigger ถ้าเป็นปุ่มใน Modal
+                    if(btn.closest('.fixed') && !btn.closest('.bottom-8')) return;
+
+                    addClickEffect(btn);
+                    const text = btn.innerText.trim().toUpperCase();
+                    const icon = btn.querySelector('.material-symbols-outlined');
+                    const iconText = icon ? icon.innerText : '';
+
+                    // Logic แยกการทำงานตามบริบท
+                    if (text.includes('SEND') || text.includes('DEPOSIT') || (iconText === 'add')) {
+                        showFakeModal('Deposit / Send', 'Confirm');
+                    } else if (text.includes('WITHDRAW')) {
+                        showFakeModal('Withdraw Funds', 'Confirm Withdraw');
+                    } else if (text.includes('SWAP')) {
+                        showFakeModal('Swap Tokens', 'Swap Now');
+                    } else {
+                        // ปุ่ม Icon ทั่วไป & Nav Bar
+                        if(iconText === 'notifications') showToast('No new notifications');
+                        else if(iconText === 'search') showToast('Search module active');
+                        else if(btn.closest('.bottom-8')) { // จัดการปุ่มเมนูล่าง (Dock)
+                             document.querySelectorAll('.bottom-8 button span.text-primary').forEach(el => el.classList.remove('text-primary')); 
+                             document.querySelectorAll('.bottom-8 button span.bg-primary').forEach(el => el.remove()); // เอาจุด active เก่าออก
+                             
+                             if(btn.querySelector('span')) {
+                                btn.querySelector('span').classList.add('text-primary');
+                                // สร้างจุด active ใหม่
+                                const dot = document.createElement('span');
+                                dot.className = 'absolute -bottom-1 left-1/2 -translate-x-1/2 size-1 bg-primary rounded-full';
+                                btn.appendChild(dot);
+                             }
+                             if(iconText !== 'add') showToast(`Tab: ${iconText}`);
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
